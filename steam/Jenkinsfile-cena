@@ -1,0 +1,15 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Cena Portal 2') {
+            steps {
+                script {
+                    def cena = powershell(returnStdout: true, script: './steam/cena.ps1').trim()
+                    currentBuild.displayName = "#${env.BUILD_NUMBER} Portal 2: ${cena}"
+                    echo "Portal 2 kosztuje ${cena}"
+                }
+            }
+        }
+    }
+}
