@@ -7,12 +7,10 @@ pipeline {
                 powershell './steam/gracze.ps1'
             }
         }
-    }   stage ('Nowośći od twócrów') {
+        stage('Nowości od twórców') {
             steps {
                 powershell './steam/nowosci.ps1'
             }
+        }
     }
-
-
-                
-}   
+}
